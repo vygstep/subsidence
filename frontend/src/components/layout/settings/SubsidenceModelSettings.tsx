@@ -1,4 +1,4 @@
-import { useComputedStore, useViewStore } from '@/stores'
+import { useComputedStore } from '@/stores'
 import type { SubsidenceModelType } from '@/stores/viewStore'
 
 const MODEL_LABELS: Record<SubsidenceModelType, string> = {

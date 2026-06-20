@@ -52,8 +52,10 @@ See **[INSTALL.md](INSTALL.md)** for full setup instructions (Python venv + npm)
 # Windows
 .\.venv\Scripts\Activate.ps1
 $env:PYTHONPATH = "$PWD\app\src"
-uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8000
+uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8001
 ```
+
+Backend health check: **[http://127.0.0.1:8001/health](http://127.0.0.1:8001/health)**.
 
 **Terminal 2 — frontend:**
 

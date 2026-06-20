@@ -13,8 +13,12 @@ describe('FormationTopLine', () => {
     useViewStore.setState({
       depthType: 'MD',
       formationsTrackConfig: {
+        backgroundColor: '#ffffff',
+        nameSource: 'formation-name',
+        showLabels: true,
         showMarkerLabels: true,
         markerLabelPosition: 'left',
+        zoneLabelPosition: 'center',
       },
     })
     useWorkspaceStore.setState({

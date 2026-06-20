@@ -52,15 +52,15 @@ Start the backend and check it responds:
 **Windows:**
 ```powershell
 $env:PYTHONPATH = "$PWD\app\src"
-uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8000
+uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8001
 ```
 
 **macOS / Linux:**
 ```bash
-PYTHONPATH=./app/src uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8000
+PYTHONPATH=./app/src uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8001
 ```
 
-Open [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health) — you should see `{"status": "ok"}`.
+Open [http://127.0.0.1:8001/health](http://127.0.0.1:8001/health) — you should see `{"status": "ok"}`.
 
 Start the frontend:
 

@@ -13,6 +13,7 @@ import type {
   CurveMnemonicSetSummary,
   LithologyPatternPaletteSummary,
   LithologySetSummary,
+  FormationInventoryItem,
   TopSetSummary,
   UnitDimensionSummary,
   WellInventory,
@@ -41,6 +42,22 @@ function createWellInventory(overrides: Partial<WellInventory>): WellInventory {
   }
 }
 
+function createFormationInventory(overrides: Partial<FormationInventoryItem>): FormationInventoryItem {
+  return {
+    id: 'top-a',
+    name: 'Top A',
+    depth_md: 100,
+    depth_tvd: null,
+    depth_tvdss: null,
+    horizon_id: null,
+    active_strat_color: null,
+    color: '#aaaaaa',
+    color_source: 'auto',
+    kind: 'strat',
+    ...overrides,
+  }
+}
+
 function renderPanel(overrides: Partial<React.ComponentProps<typeof WellDataPanel>> = {}) {
   const props: React.ComponentProps<typeof WellDataPanel> = {
     wells: [
@@ -48,14 +65,14 @@ function renderPanel(overrides: Partial<React.ComponentProps<typeof WellDataPane
         well_id: 'well-a',
         well_name: 'Well A',
         curves: [{ mnemonic: 'GR', unit: 'API' }],
-        formations: [{ id: 'top-a', name: 'Top A', depth_md: 100, depth_tvd: null, depth_tvdss: null, horizon_id: null, active_strat_color: '#aaaaaa', kind: 'strat' }],
+        formations: [createFormationInventory({ id: 'top-a', name: 'Top A', depth_md: 100, active_strat_color: '#aaaaaa' })],
         deviation: { reference: 'MD', mode: 'INCL_AZIM', fields: ['MD', 'Inclination', 'Azimuth'] },
       }),
       createWellInventory({
         well_id: 'well-b',
         well_name: 'Well B',
         curves: [{ mnemonic: 'RT', unit: 'ohm.m' }],
-        formations: [{ id: 'top-b', name: 'Top B', depth_md: 200, depth_tvd: null, depth_tvdss: null, horizon_id: null, active_strat_color: null, kind: 'strat' }],
+        formations: [createFormationInventory({ id: 'top-b', name: 'Top B', depth_md: 200, active_strat_color: null })],
       }),
     ],
     activeWellId: 'well-a',
@@ -350,11 +367,11 @@ describe('Data Manager StratChart tree', () => {
           charts={[{
             id: 1,
             name: 'ICS 2023',
-            description: null,
-            source: null,
             is_builtin: true,
             is_active: true,
             unit_count: 1,
+            imported_at: '',
+            source_path: null,
           }]}
           onActivate={vi.fn()}
           onDeleteById={vi.fn()}
@@ -411,7 +428,7 @@ describe('Data Manager well tree', () => {
           well_name: 'Well A',
           active_top_set_id: 10,
           active_top_set_name: 'Regional',
-          formations: [{ id: 'top-a', name: 'Top A', depth_md: 100, depth_tvd: null, depth_tvdss: null, horizon_id: 100, active_strat_color: '#aaaaaa', kind: 'strat' }],
+          formations: [createFormationInventory({ id: 'top-a', name: 'Top A', depth_md: 100, horizon_id: 100, active_strat_color: '#aaaaaa' })],
         }),
       ],
       visibleFormationIdsByWellId: { 'well-a': [], 'well-b': [] },
@@ -447,8 +464,8 @@ describe('Data Manager well tree', () => {
           active_top_set_id: 10,
           active_top_set_name: 'Regional',
           formations: [
-            { id: 'top-a', name: 'Top A', depth_md: 100, depth_tvd: null, depth_tvdss: null, horizon_id: 100, active_strat_color: '#aaaaaa', kind: 'strat' },
-            { id: 'legacy-base-a', name: 'Legacy Base', depth_md: 220, depth_tvd: null, depth_tvdss: null, horizon_id: 202, active_strat_color: '#654321', color: '#654321', color_source: 'user', kind: 'strat' },
+            createFormationInventory({ id: 'top-a', name: 'Top A', depth_md: 100, horizon_id: 100, active_strat_color: '#aaaaaa' }),
+            createFormationInventory({ id: 'legacy-base-a', name: 'Legacy Base', depth_md: 220, horizon_id: 202, active_strat_color: '#654321', color: '#654321', color_source: 'user' }),
           ],
         }),
       ],
@@ -491,7 +508,7 @@ describe('Data Manager well tree', () => {
           well_name: 'Well A',
           active_top_set_id: 10,
           active_top_set_name: 'Regional',
-          formations: [{ id: 'top-a', name: 'Top A', depth_md: 100, depth_tvd: null, depth_tvdss: null, horizon_id: 100, active_strat_color: '#aaaaaa', kind: 'strat' }],
+          formations: [createFormationInventory({ id: 'top-a', name: 'Top A', depth_md: 100, horizon_id: 100, active_strat_color: '#aaaaaa' })],
         }),
       ],
     })
@@ -513,10 +530,10 @@ describe('Data Manager well tree', () => {
           active_top_set_id: 20,
           active_top_set_name: 'Second TopSet',
           formations: [
-            { id: 'old-q', name: 'Quaternary', depth_md: 0, depth_tvd: null, depth_tvdss: null, horizon_id: 101, active_strat_color: '#111111', color: '#111111', color_source: 'user', kind: 'strat' },
-            { id: 'old-n', name: 'Neogene', depth_md: 100, depth_tvd: null, depth_tvdss: null, horizon_id: 102, active_strat_color: '#222222', color: '#222222', color_source: 'user', kind: 'strat' },
-            { id: 'new-q', name: 'Quaternary', depth_md: 0, depth_tvd: null, depth_tvdss: null, horizon_id: 201, active_strat_color: '#aaaaaa', color: '#aaaaaa', color_source: 'user', kind: 'strat' },
-            { id: 'new-n', name: 'Neogene', depth_md: 120, depth_tvd: null, depth_tvdss: null, horizon_id: 202, active_strat_color: '#bbbbbb', color: '#bbbbbb', color_source: 'user', kind: 'strat' },
+            createFormationInventory({ id: 'old-q', name: 'Quaternary', depth_md: 0, horizon_id: 101, active_strat_color: '#111111', color: '#111111', color_source: 'user' }),
+            createFormationInventory({ id: 'old-n', name: 'Neogene', depth_md: 100, horizon_id: 102, active_strat_color: '#222222', color: '#222222', color_source: 'user' }),
+            createFormationInventory({ id: 'new-q', name: 'Quaternary', depth_md: 0, horizon_id: 201, active_strat_color: '#aaaaaa', color: '#aaaaaa', color_source: 'user' }),
+            createFormationInventory({ id: 'new-n', name: 'Neogene', depth_md: 120, horizon_id: 202, active_strat_color: '#bbbbbb', color: '#bbbbbb', color_source: 'user' }),
           ],
           zones: [{
             zone_id: 300,
@@ -553,7 +570,7 @@ describe('Data Manager well tree', () => {
           well_name: 'Well A',
           active_top_set_id: 10,
           active_top_set_name: 'Regional',
-          formations: [{ id: 'top-a', name: 'Top A', depth_md: 100, depth_tvd: null, depth_tvdss: null, horizon_id: 100, active_strat_color: '#aaaaaa', kind: 'strat' }],
+          formations: [createFormationInventory({ id: 'top-a', name: 'Top A', depth_md: 100, horizon_id: 100, active_strat_color: '#aaaaaa' })],
         }),
       ],
     })

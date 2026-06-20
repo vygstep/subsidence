@@ -49,7 +49,7 @@ export interface ComputedStore {
   setShowBurialCurves: (v: boolean) => void
 }
 
-export const useComputedStore = create<ComputedStore>((set, get) => ({
+export const useComputedStore = create<ComputedStore>((set) => ({
   subsidenceCurves: [],
   isComputing: false,
   computeError: null,
