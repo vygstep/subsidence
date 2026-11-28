@@ -52,10 +52,13 @@ See **[INSTALL.md](INSTALL.md)** for full setup instructions (Python venv + npm)
 # Windows
 .\.venv\Scripts\Activate.ps1
 $env:PYTHONPATH = "$PWD\app\src"
-uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8001
+uvicorn subsidence.api.main:app --host 127.0.0.1 --port 8002
 ```
 
-Backend health check: **[http://127.0.0.1:8001/health](http://127.0.0.1:8001/health)**.
+Backend health check: **[http://127.0.0.1:8002/health](http://127.0.0.1:8002/health)**.
+
+The local backend uses port **8002**, leaving **8000** for Risk Compass API and **8001** for its
+Accounts service. The frontend dev proxy targets the same backend port.
 
 **Terminal 2 — frontend:**
 
